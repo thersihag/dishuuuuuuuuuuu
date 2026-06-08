@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Dishu 🌸</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #0d0b21;
+        }
+        .font-handwritten {
+            font-family: 'Caveat', cursive;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(13, 11, 33, 0.9);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(236, 72, 153, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(236, 72, 153, 0.7);
+        }
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .glass-card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-5px);
+            border-color: rgba(244, 63, 94, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(244, 63, 94, 0.15);
+        }
+        /* Gradient Orbs */
+        .glow-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            opacity: 0.35;
+            pointer-events: none;
+            transition: all 1s ease-in-out;
+        }
+        /* Envelope animation styles */
+        .envelope-wrapper {
+            perspective: 1000px;
+        }
+        .envelope {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1s ease;
+        }
+        .envelope-flap {
+            transform-origin: top;
+            transition: transform 0.6s ease-in-out;
+            z-index: 3;
+        }
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+        /* Text typing cursor effect */
+        .typewriter-cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen relative selection:bg-pink-500 selection:text-white">
+
+    <!-- Interactive Background Canvas for stars, hearts, and glow orbs -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none"></canvas>
+
+    <!-- Global Floating Background Elements -->
+    <div class="glow-orb w-96 h-96 bg-pink-500 top-1/4 left-[-10%]"></div>
+    <div class="glow-orb w-[500px] h-[500px] bg-indigo-600 top-2/3 right-[-10%]"></div>
+    <div class="glow-orb w-80 h-80 bg-cyan-500 bottom-10 left-1/3"></div>
+
+    <!-- Music Player Indicator floating top right -->
+    <div id="musicControl" class="fixed top-6 right-6 z-50 hidden flex items-center gap-3 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 shadow-lg">
+        <button id="toggleMusicBtn" class="flex items-center justify-center w-8 h-8 rounded-full bg-pink-500 hover:bg-pink-600 transition-colors focus:outline-none">
+            <!-- Play/Pause SVG -->
+            <svg id="musicPlayIcon" class="w-4 h-4 text-white hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            </svg>
+            <svg id="musicPauseIcon" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15.75 5.25v13.5m-7.5-13.5v13.5" />
+            </svg>
+        </button>
+        <div class="text-xs font-semibold tracking-wider text-pink-300 animate-pulse">Ambient Melody</div>
+    </div>
+
+    <!-- Heart Pop Container for tap events -->
+    <div id="heartPopContainer" class="fixed inset-0 z-40 pointer-events-none"></div>
+
+    <!-- LANDING SCREEN -->
+    <div id="landingScreen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#0d0b21] via-[#1a103c] to-[#0a0614] transition-all duration-1000 px-6 text-center">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(244,63,94,0.1)_0%,transparent_70%)]"></div>
+        
+        <!-- Pulsing Heart SVG -->
+        <div class="relative mb-8 cursor-pointer transform hover:scale-110 active:scale-95 transition-all duration-300" onclick="enterExperience()">
+            <div class="absolute inset-0 bg-pink-500/30 rounded-full filter blur-xl animate-ping opacity-75"></div>
+            <svg class="w-24 h-24 text-rose-500 filter drop-shadow-[0_0_15px_rgba(244,63,94,0.6)] animate-pulse" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+
+        <h1 class="text-4xl md:text-6xl font-extrabold tracking-wide mb-3 bg-clip-text text-transparent bg-gradient-to-r from-pink-400 via-rose-300 to-indigo-300 drop-shadow-md">
+            Dishuuu...
+        </h1>
+        <p class="text-slate-400 font-medium max-w-sm mb-12 text-sm md:text-base">This is not a regular website. This is a vault designed just for you. Open when you are ready.</p>
+
+        <button onclick="enterExperience()" class="px-8 py-3 rounded-full bg-gradient-to-r from-pink-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white font-semibold tracking-widest shadow-[0_4px_20px_rgba(244,63,94,0.4)] transition-all duration-300 transform active:scale-95 flex items-center gap-2 group">
+            Tap to enter
+            <svg class="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+        </button>
+
+        <p class="absolute bottom-10 text-xs tracking-widest uppercase font-semibold text-slate-500 animate-pulse">Made with 🤍 by Rahul</p>
+    </div>
+
+    <!-- MAIN IMMERSIVE CONTAINER -->
+    <main id="mainImmersive" class="hidden opacity-0 transition-opacity duration-1000 max-w-4xl mx-auto px-4 md:px-8 py-16 flex flex-col gap-24 relative z-10">
+        
+        <!-- Header Brand -->
+        <header class="text-center py-8">
+            <span class="text-xs tracking-[0.3em] font-semibold text-pink-400 uppercase bg-pink-500/10 px-4 py-1.5 rounded-full border border-pink-500/20">A Story of Forgiveness</span>
+            <p class="text-slate-400 font-handwritten text-2xl mt-4">"Every scroll reveals another truth..."</p>
+        </header>
+
+        <!-- SECTION 1: Locked Text Revelation -->
+        <section id="sec1" class="glass-card rounded-2xl p-8 md:p-12 relative overflow-hidden transition-all duration-500">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-pink-500/10 rounded-full filter blur-xl"></div>
+            
+            <div id="sec1Locked" class="flex flex-col items-center py-8 text-center">
+                <div class="w-16 h-16 bg-white/5 border border-white/15 rounded-full flex items-center justify-center mb-6 shadow-inner animate-bounce">
+                    <!-- Lock Icon -->
+                    <svg class="w-8 h-8 text-pink-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-2">There is something I want to tell you...</h3>
+                <p class="text-slate-400 text-sm max-w-md mb-6">Behind this code holds a truth I need to send your way. Do you wish to unlock it?</p>
+                <button onclick="unlockSection1()" class="px-6 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-semibold transition-all duration-300 transform active:scale-95 shadow-md shadow-pink-500/20">
+                    Unlock Core Truth
+                </button>
+            </div>
+
+            <div id="sec1Unlocked" class="hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-xs uppercase tracking-widest font-bold text-pink-400">Unlocked Truth</span>
+                </div>
+                <div class="prose prose-invert max-w-none">
+                    <p id="typewriterText" class="text-lg md:text-xl text-slate-200 leading-relaxed font-light min-h-[120px] typewriter-cursor"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Secret Memory Card (Blur-to-reveal) -->
+        <section id="sec2" class="relative">
+            <div class="text-center mb-6">
+                <span class="text-xs font-semibold tracking-wider text-indigo-400 uppercase">Flashback</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">A Secret Memory</h2>
+            </div>
+
+            <!-- Card Wrap -->
+            <div id="sec2Card" class="glass-card rounded-2xl p-8 transition-all duration-1000 relative overflow-hidden backdrop-blur-3xl filter blur-xl scale-[0.98] select-none pointer-events-none">
+                <!-- Watermark -->
+                <div class="absolute right-4 bottom-4 text-white/5 font-handwritten text-7xl select-none">Remember?</div>
+                
+                <div class="relative z-10 flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-20 h-20 shrink-0 bg-gradient-to-tr from-indigo-500 to-pink-500 rounded-2xl flex items-center justify-center text-3xl shadow-lg shadow-indigo-500/20">
+                        📸
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold text-pink-300 mb-2">The Unbreakable Bond Moments</h4>
+                        <p class="text-slate-200 leading-relaxed text-sm md:text-base">
+                            Remember that day we couldn't stop laughing at the stupidest joke, and everyone around us thought we were completely crazy? Or that late night when we promised to always have each other's back, no matter what storms came our way? Our bond is stitched together with those perfect, irreplaceable memories. I miss that. I miss us being completely carefree and happy.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blur Overlay Button -->
+            <div id="sec2Overlay" class="absolute inset-0 flex items-center justify-center z-20">
+                <button onclick="revealSecretMemory()" class="px-6 py-3 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold shadow-lg shadow-indigo-500/30 transition-all duration-300 transform active:scale-95 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    Reveal Memory Card
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 3: The Sealed Letter -->
+        <section id="sec3" class="flex flex-col items-center">
+            <div class="text-center mb-8">
+                <span class="text-xs font-semibold tracking-wider text-rose-400 uppercase">Personal</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">The Hidden Letter</h2>
+                <p class="text-xs text-slate-400 mt-2">Tap the envelope to open and read what's inside</p>
+            </div>
+
+            <!-- Envelope Container -->
+            <div class="envelope-wrapper w-full max-w-[380px] h-[250px] relative cursor-pointer" onclick="openEnvelope()">
+                <!-- The Letter inside (which slides out upward) -->
+                <div id="hiddenLetter" class="absolute left-4 right-4 bg-amber-50 rounded-lg p-6 text-slate-800 shadow-md transition-all duration-1000 transform translate-y-2 z-10 max-h-[400px] overflow-hidden opacity-0">
+                    <p class="font-handwritten text-xl text-indigo-950 mb-3 border-b border-indigo-200/50 pb-1">Dearest Dishu,</p>
+                    <div id="letterLines" class="text-xs md:text-sm font-medium leading-relaxed text-indigo-900 space-y-2 font-mono">
+                        <p class="opacity-0 transition-opacity duration-700">I am incredibly sorry for everything.</p>
+                        <p class="opacity-0 transition-opacity duration-700">I never wanted to cause you hurt, yet I realize my actions did exactly that.</p>
+                        <p class="opacity-0 transition-opacity duration-700">Your presence in my life is a sisterly comfort I cherish, a bond too precious to ever lose over ego.</p>
+                        <p class="opacity-0 transition-opacity duration-700">Please accept my truest, deepest apology. Let me make things right. 🌸</p>
+                    </div>
+                </div>
+
+                <!-- Envelope Body Graphic -->
+                <div class="envelope w-full h-full bg-pink-950/40 rounded-xl relative overflow-hidden flex items-end justify-center border border-pink-500/20 shadow-2xl z-20">
+                    <!-- Flap top -->
+                    <div id="envelopeFlap" class="envelope-flap absolute top-0 left-0 right-0 h-[120px] bg-gradient-to-b from-pink-800 to-pink-900 rounded-t-xl shadow-md border-b border-pink-700/30"></div>
+                    <!-- Front triangular visual overlay style with SVGs -->
+                    <div class="absolute inset-0 flex items-end z-30 pointer-events-none">
+                        <!-- Left triangle wing of envelope -->
+                        <div class="w-1/2 h-[150px] bg-gradient-to-tr from-pink-900/90 to-pink-800/80 rounded-bl-xl origin-bottom-left skew-y-[20deg] border-t border-pink-500/10"></div>
+                        <!-- Right triangle wing -->
+                        <div class="w-1/2 h-[150px] bg-gradient-to-tl from-pink-900/90 to-pink-800/80 rounded-br-xl origin-bottom-right -skew-y-[20deg] border-t border-pink-500/10"></div>
+                    </div>
+                    <!-- Envelope Heart Seal Lock -->
+                    <div id="envelopeHeart" class="absolute z-40 top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-rose-500 hover:bg-rose-600 transition-colors w-14 h-14 rounded-full flex items-center justify-center shadow-lg text-2xl animate-pulse">
+                        ❤️
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: The 4 Truth Cards -->
+        <section id="sec4" class="flex flex-col gap-6">
+            <div class="text-center">
+                <span class="text-xs font-semibold tracking-wider text-teal-400 uppercase font-mono">Declaration</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Four Unspoken Truths</h2>
+                <p class="text-slate-400 text-sm mt-1">Tap each chest to unlock my silent promises</p>
+            </div>
+
+            <!-- Truth Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Card 1 -->
+                <div class="glass-card glass-card-hover rounded-xl p-6 relative cursor-pointer group overflow-hidden" onclick="unlockTruthCard(1, this)">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-rose-500/5 rounded-full filter blur-xl group-hover:bg-rose-500/10 transition-colors"></div>
+                    <div class="flex items-start gap-4">
+                        <div id="lockIcon1" class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-xl shrink-0 transition-all duration-500">
+                            🔒
+                        </div>
+                        <div>
+                            <h4 id="truthTitle1" class="text-base font-bold text-slate-300 transition-all duration-300">What I Felt</h4>
+                            <p id="truthText1" class="text-sm text-slate-500 mt-2 transition-all duration-500 italic">Click chest lock to reveal...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="glass-card glass-card-hover rounded-xl p-6 relative cursor-pointer group overflow-hidden" onclick="unlockTruthCard(2, this)">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-violet-500/5 rounded-full filter blur-xl group-hover:bg-violet-500/10 transition-colors"></div>
+                    <div class="flex items-start gap-4">
+                        <div id="lockIcon2" class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-xl shrink-0 transition-all duration-500">
+                            🔒
+                        </div>
+                        <div>
+                            <h4 id="truthTitle2" class="text-base font-bold text-slate-300 transition-all duration-300">What I Realized</h4>
+                            <p id="truthText2" class="text-sm text-slate-500 mt-2 transition-all duration-500 italic">Click chest lock to reveal...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="glass-card glass-card-hover rounded-xl p-6 relative cursor-pointer group overflow-hidden" onclick="unlockTruthCard(3, this)">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-teal-500/5 rounded-full filter blur-xl group-hover:bg-teal-500/10 transition-colors"></div>
+                    <div class="flex items-start gap-4">
+                        <div id="lockIcon3" class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-xl shrink-0 transition-all duration-500">
+                            🔒
+                        </div>
+                        <div>
+                            <h4 id="truthTitle3" class="text-base font-bold text-slate-300 transition-all duration-300">Why I Said Sorry</h4>
+                            <p id="truthText3" class="text-sm text-slate-500 mt-2 transition-all duration-500 italic">Click chest lock to reveal...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="glass-card glass-card-hover rounded-xl p-6 relative cursor-pointer group overflow-hidden" onclick="unlockTruthCard(4, this)">
+                    <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-amber-500/5 rounded-full filter blur-xl group-hover:bg-amber-500/10 transition-colors"></div>
+                    <div class="flex items-start gap-4">
+                        <div id="lockIcon4" class="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-xl shrink-0 transition-all duration-500">
+                            🔒
+                        </div>
+                        <div>
+                            <h4 id="truthTitle4" class="text-base font-bold text-slate-300 transition-all duration-300">Why You Matter</h4>
+                            <p id="truthText4" class="text-sm text-slate-500 mt-2 transition-all duration-500 italic">Click chest lock to reveal...</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 5: Friendship Meter -->
+        <section id="sec5" class="glass-card rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
+            <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-48 h-48 bg-gradient-to-tr from-pink-500 to-indigo-500 rounded-full filter blur-[60px] opacity-15"></div>
+            
+            <div class="relative z-10 flex flex-col items-center">
+                <span class="text-xs font-semibold tracking-wider text-purple-400 uppercase font-mono">Affinity Engine</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1 mb-8">Best Friendship Analysis</h2>
+                
+                <!-- Circular/Linear Animated Percentage -->
+                <div class="relative w-36 h-36 flex items-center justify-center mb-6">
+                    <!-- Rotating Track SVG -->
+                    <svg class="absolute inset-0 w-full h-full transform -rotate-90">
+                        <circle cx="72" cy="72" r="64" class="stroke-white/5" stroke-width="8" fill="none" />
+                        <circle id="meterProgressCircle" cx="72" cy="72" r="64" class="stroke-pink-500 transition-all duration-1000 ease-out" stroke-dasharray="402" stroke-dashoffset="402" stroke-linecap="round" stroke-width="8" fill="none" />
+                    </svg>
+                    <!-- Percentage Value Label -->
+                    <span id="meterText" class="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-300">0%</span>
+                </div>
+
+                <div class="space-y-2 max-w-sm">
+                    <p id="meterMessage" class="text-slate-400 text-sm font-medium transition-opacity duration-500 opacity-50">Calibrating sisterhood coefficient...</p>
+                    <button id="meterBtn" onclick="animateFriendshipMeter()" class="px-5 py-2 mt-4 text-xs font-bold uppercase tracking-wider rounded-lg bg-white/5 border border-white/10 text-pink-300 hover:bg-white/10 transition-colors">
+                        Calculate Bond Strength
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: Hidden Reasons (15+ Reasons) -->
+        <section id="sec6" class="flex flex-col gap-6">
+            <div class="text-center">
+                <span class="text-xs font-semibold tracking-wider text-rose-400 uppercase">Reasons Why</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">Why You Are Incredibly Special</h2>
+                <p class="text-slate-400 text-sm mt-1">Click each glowing flower to reveal a reason</p>
+            </div>
+
+            <!-- Reasons Container Grid -->
+            <div class="grid grid-cols-4 sm:grid-cols-6 lg:grid-cols-8 gap-3" id="reasonsGrid">
+                <!-- Javascript will inject 16 flower elements here -->
+            </div>
+
+            <!-- Display box for selected Reason -->
+            <div class="glass-card rounded-xl p-6 text-center border-rose-500/20 min-h-[100px] flex flex-col items-center justify-center relative overflow-hidden transition-all duration-500">
+                <div class="absolute inset-0 bg-gradient-to-r from-pink-500/5 via-transparent to-indigo-500/5 pointer-events-none"></div>
+                <div id="reasonDefaultText" class="text-slate-400 font-medium italic text-sm md:text-base">
+                    "Select a petal above to unlock a reason..."
+                </div>
+                <div id="reasonContent" class="hidden text-pink-200 text-base md:text-lg font-semibold max-w-xl animate-fade-in font-handwritten text-2xl"></div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: Memory Vault -->
+        <section id="sec7" class="flex flex-col items-center gap-6">
+            <div class="text-center mb-4">
+                <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase font-mono">Secured Archive</span>
+                <h2 class="text-2xl md:text-3xl font-extrabold text-white mt-1">The Inner Memory Vault</h2>
+                <p class="text-slate-400 text-sm">Input the metaphorical touch to open my vault of thoughts</p>
+            </div>
+
+            <!-- Vault Door Graphic -->
+            <div class="relative w-full max-w-[420px] aspect-square bg-[#100e2b] rounded-2xl border border-white/10 flex items-center justify-center shadow-2xl p-6 group overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-tr from-pink-900/10 via-transparent to-blue-900/10"></div>
+                
+                <!-- Open Vault Screen Overlay -->
+                <div id="vaultFrontDoor" class="absolute inset-0 z-20 bg-slate-900/90 rounded-2xl flex flex-col items-center justify-center transition-all duration-1000 p-8 border border-white/10">
+                    <!-- SVG Dial Wheel -->
+                    <div id="vaultDialWheel" class="w-40 h-40 relative rounded-full border-4 border-slate-700 flex items-center justify-center bg-slate-800 shadow-inner cursor-pointer transition-transform duration-[1500ms] hover:scale-105 active:scale-95 mb-6">
+                        <!-- Spokes -->
+                        <div class="absolute w-full h-1 bg-slate-600"></div>
+                        <div class="absolute h-full w-1 bg-slate-600"></div>
+                        <div class="absolute w-[80%] h-[80%] rounded-full bg-slate-800 border-2 border-slate-600 flex items-center justify-center">
+                            <!-- Inner handle -->
+                            <div class="w-8 h-8 rounded-full bg-pink-500 flex items-center justify-center text-sm shadow-md shadow-pink-500/30">🔑</div>
+                        </div>
+                    </div>
+                    <button onclick="openVaultDoor()" class="px-6 py-2.5 rounded-xl bg-pink-500 hover:bg-pink-600 text-white font-bold transition-all duration-300 shadow-lg shadow-pink-500/20 text-sm tracking-wide">
+                        TURN DIAL & OPEN VAULT
+                    </button>
+                </div>
+
+                <!-- Vault Inside Grid (Initially Hidden beneath door) -->
+                <div id="vaultInnerCabinet" class="w-full h-full grid grid-cols-2 gap-3 z-10 opacity-0 transition-opacity duration-1000">
+                    <!-- Item 1 -->
+                    <div class="bg-white/5 border border-white/10 hover:border-pink-500/40 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group hover:-translate-y-1" onclick="openVaultItem('chats')">
+                        <span class="text-3xl mb-2 group-hover:scale-110 transition-transform">💬</span>
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-widest">Our Chats</span>
+                        <span class="text-[10px] text-slate-500 mt-1">Locked thoughts</span>
+                    </div>
+                    <!-- Item 2 -->
+                    <div class="bg-white/5 border border-white/10 hover:border-pink-500/40 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group hover:-translate-y-1" onclick="openVaultItem('jokes')">
+                        <span class="text-3xl mb-2 group-hover:scale-110 transition-transform">🤣</span>
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-widest">Inside Jokes</span>
+                        <span class="text-[10px] text-slate-500 mt-1">Cracking laughter</span>
+                    </div>
+                    <!-- Item 3 -->
+                    <div class="bg-white/5 border border-white/10 hover:border-pink-500/40 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group hover:-translate-y-1" onclick="openVaultItem('dreams')">
+                        <span class="text-3xl mb-2 group-hover:scale-110 transition-transform">✈️</span>
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-widest">Adventure Goals</span>
+                        <span class="text-[10px] text-slate-500 mt-1">Our future checklist</span>
+                    </div>
+                    <!-- Item 4 -->
+                    <div class="bg-white/5 border border-white/10 hover:border-pink-500/40 rounded-xl p-4 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-300 group hover:-translate-y-1" onclick="openVaultItem('pillows')">
+                        <span class="text-3xl mb-2 group-hover:scale-110 transition-transform">🤗</span>
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-widest">Support Cushion</span>
+                        <span class="text-[10px] text-slate-500 mt-1">Words that comfort</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vault Display Box Popup / Details Panel -->
+            <div id="vaultDetailsBox" class="hidden w-full max-w-[420px] glass-card rounded-xl p-5 border-emerald-500/20 animate-fade-in">
+                <div class="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+                    <span id="vaultDetailsTitle" class="text-xs font-bold text-emerald-400 uppercase tracking-widest">Vault Record</span>
+                    <button onclick="closeVaultDetails()" class="text-xs text-slate-500 hover:text-white uppercase">Close ×</button>
+                </div>
+                <div id="vaultDetailsContent" class="text-sm text-slate-200 leading-relaxed font-light">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: Interactive Timeline to final reveal -->
+        <section id="sec8" class="text-center py-12">
+            <h2 class="text-lg font-semibold tracking-[0.2em] text-pink-400 uppercase mb-4">The Final Threshold</h2>
+            <p class="text-slate-400 text-sm max-w-sm mx-auto mb-8">You have traveled deep through our archive. Ready to look at the last, ultimate secret?</p>
+            <button onclick="startFinalSequence()" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-pink-500 via-rose-500 to-indigo-500 hover:from-pink-600 hover:to-indigo-600 text-white font-bold tracking-widest shadow-lg shadow-pink-500/20 transition-all duration-300 transform active:scale-95 flex items-center gap-3 mx-auto">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+                </span>
+                Proceed to the Final Secret
+            </button>
+        </section>
+
+    </main>
+
+    <!-- SECTION 9: IMMERSIVE TIMELINE POPUP / FINAL SURPRISE SCREEN -->
+    <div id="finalImmersiveScreen" class="fixed inset-0 z-50 bg-[#060411] transition-all duration-1000 hidden opacity-0 flex flex-col items-center justify-center px-6 text-center select-none overflow-hidden">
+        
+        <!-- Canvas for Heart Explosion / Confetti in Section 9 -->
+        <canvas id="finalConfettiCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+        
+        <!-- Beautiful pulsing light in back -->
+        <div class="absolute w-[300px] h-[300px] bg-pink-500/20 rounded-full filter blur-[80px]"></div>
+
+        <div class="relative z-20 flex flex-col items-center max-w-lg">
+            
+            <!-- Animated sequenced text boxes inside Section 8/9 timeline flow -->
+            <div id="seqBlock1" class="transition-all duration-1000 transform translate-y-4 opacity-0 text-xl md:text-2xl font-semibold text-rose-300">
+                "I never wanted to hurt you."
+            </div>
+            
+            <div id="seqBlock2" class="mt-4 transition-all duration-1000 transform translate-y-4 opacity-0 text-2xl md:text-3xl font-bold text-indigo-200">
+                "Not even once."
+            </div>
+            
+            <div id="seqBlock3" class="mt-4 transition-all duration-1000 transform translate-y-4 opacity-0 text-xl md:text-2xl font-semibold text-pink-300">
+                "Because you are incredibly important to me."
+            </div>
+
+            <!-- Ultimate peak display: Section 9 Final Surprise -->
+            <div id="seqBlockFinal" class="hidden transition-all duration-[2000ms] transform scale-90 opacity-0 mt-8 flex flex-col items-center">
+                <!-- Massive Heart Icon with customized neon drop shadow -->
+                <div class="w-32 h-32 relative mb-6 animate-pulse">
+                    <div class="absolute inset-0 bg-pink-500/30 rounded-full filter blur-xl animate-ping opacity-60"></div>
+                    <svg class="w-full h-full text-rose-500 filter drop-shadow-[0_0_20px_rgba(244,63,94,0.8)]" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+
+                <h1 class="text-3xl md:text-5xl font-extrabold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-rose-300 to-indigo-300 drop-shadow-md mb-3">
+                    I Love You Meri Behna ❤️
+                </h1>
+                
+                <p class="text-sm md:text-lg text-slate-300 font-medium mb-6">
+                    Thank You For Understanding Me
+                </p>
+
+                <div class="font-handwritten text-4xl text-rose-400 tracking-wider font-bold mb-10">
+                    — Rahul
+                </div>
+
+                <!-- Replay experience button to loop friendship appreciation -->
+                <button onclick="restartExperience()" class="px-6 py-2.5 rounded-full bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300 transition-all duration-300 text-xs uppercase tracking-widest font-bold">
+                    Replay Memories
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* Global Canvas Background Animation Engine */
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let canvasWidth = window.innerWidth;
+        let canvasHeight = window.innerHeight;
+
+        class BackgroundParticle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvasWidth;
+                this.y = Math.random() * canvasHeight + canvasHeight;
+                this.size = Math.random() * 4 + 1;
+                this.speedY = -(Math.random() * 0.8 + 0.2);
+                this.speedX = Math.random() * 0.4 - 0.2;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.isHeart = Math.random() > 0.85;
+                this.color = this.isHeart ? 'rgba(244, 63, 94, ' + this.opacity + ')' : 'rgba(255, 255, 255, ' + this.opacity + ')';
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                if (this.y < -20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                if (this.isHeart) {
+                    drawHeart(ctx, this.x, this.y, this.size * 2);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        function drawHeart(c, x, y, size) {
+            c.beginPath();
+            c.moveTo(x, y);
+            c.bezierCurveTo(x - size / 2, y - size / 2, x - size, y + size / 3, x, y + size);
+            c.bezierCurveTo(x + size, y + size / 3, x + size / 2, y - size / 2, x, y);
+            c.fill();
+        }
+
+        function initBackground() {
+            canvasWidth = window.innerWidth;
+            canvasHeight = window.innerHeight;
+            canvas.width = canvasWidth;
+            canvas.height = canvasHeight;
+            particles = [];
+            for (let i = 0; i < 70; i++) {
+                particles.push(new BackgroundParticle());
+            }
+        }
+
+        function animateBackground() {
+            ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+            for (let p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateBackground);
+        }
+
+        window.addEventListener('resize', initBackground);
+        initBackground();
+        animateBackground();
+
+        /* Ambient Synth Sound Engine using Web Audio API */
+        let audioCtx = null;
+        let melodyInterval = null;
+        let isMusicPlaying = false;
+
+        function initSynthAudio() {
+            if (audioCtx) return;
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            isMusicPlaying = true;
+            document.getElementById('musicControl').classList.remove('hidden');
+
+            const scale = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25]; // C Major
+            const chordProgressions = [
+                [261.63, 329.63, 392.00], // C major
+                [220.00, 261.63, 329.63], // A minor
+                [349.23, 440.00, 523.25], // F major
+                [392.00, 493.88, 587.33]  // G major
+            ];
+            let chordIndex = 0;
+
+            function playNote(freq, time, duration, vol = 0.08) {
+                if (!isMusicPlaying) return;
+                try {
+                    const osc = audioCtx.createOscillator();
+                    const gainNode = audioCtx.createGain();
+                    const filter = audioCtx.createBiquadFilter();
+
+                    osc.type = 'triangle'; 
+                    osc.frequency.setValueAtTime(freq, time);
+
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(600, time);
+
+                    gainNode.gain.setValueAtTime(0, time);
+                    gainNode.gain.linearRampToValueAtTime(vol, time + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.0001, time + duration - 0.05);
+
+                    osc.connect(filter);
+                    filter.connect(gainNode);
+                    gainNode.connect(audioCtx.destination);
+
+                    osc.start(time);
+                    osc.stop(time + duration);
+                } catch (e) {
+                    console.error("Audio error: ", e);
+                }
+            }
+
+            function playArpeggio() {
+                const now = audioCtx.currentTime;
+                const chord = chordProgressions[chordIndex];
+                
+                // Root note background padding drone
+                playNote(chord[0] / 2, now, 3.4, 0.04);
+                
+                // Play chord arpeggio
+                playNote(chord[0], now, 2.5);
+                playNote(chord[1], now + 0.4, 2.1);
+                playNote(chord[2], now + 0.8, 1.7);
+                playNote(chord[1] * 2, now + 1.2, 1.4, 0.05);
+
+                chordIndex = (chordIndex + 1) % chordProgressions.length;
+            }
+
+            playArpeggio();
+            melodyInterval = setInterval(playArpeggio, 3500);
+        }
+
+        // Toggle Music Play State
+        document.getElementById('toggleMusicBtn').addEventListener('click', () => {
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                document.getElementById('musicPlayIcon').classList.remove('hidden');
+                document.getElementById('musicPauseIcon').classList.add('hidden');
+                if (audioCtx) {
+                    audioCtx.suspend();
+                }
+            } else {
+                isMusicPlaying = true;
+                document.getElementById('musicPlayIcon').classList.add('hidden');
+                document.getElementById('musicPauseIcon').classList.remove('hidden');
+                if (audioCtx) {
+                    audioCtx.resume();
+                } else {
+                    initSynthAudio();
+                }
+            }
+        });
+
+        /* Core Navigation / Journey Flow Control */
+        function enterExperience() {
+            // Initiate Music (Requires interaction)
+            initSynthAudio();
+            
+            // Fade out overlay screen
+            const landing = document.getElementById('landingScreen');
+            landing.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                landing.classList.add('hidden');
+            }, 1000);
+
+            // Display Immersive contents
+            const mainCont = document.getElementById('mainImmersive');
+            mainCont.classList.remove('hidden');
+            setTimeout(() => {
+                mainCont.classList.add('opacity-100');
+            }, 100);
+        }
+
+        /* Heart Pop system for custom touch events and feedback */
+        document.body.addEventListener('click', (e) => {
+            // Avoid creating pops on interactive buttons directly to keep it smooth
+            if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+            
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'absolute text-xl pointer-events-none transition-all duration-1000 ease-out z-50';
+            heart.style.left = `${e.clientX - 10}px`;
+            heart.style.top = `${e.clientY + window.scrollY - 10}px`;
+            
+            document.getElementById('heartPopContainer').appendChild(heart);
+            
+            const destX = (Math.random() - 0.5) * 100;
+            const destY = -100 - Math.random() * 50;
+            const rot = (Math.random() - 0.5) * 45;
+
+            setTimeout(() => {
+                heart.style.transform = `translate(${destX}px, ${destY}px) rotate(${rot}deg) scale(0.5)`;
+                heart.style.opacity = '0';
+            }, 50);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 1050);
+        });
+
+        /* SECTION 1: Locked Paragraph Typewriter Reveal */
+        function unlockSection1() {
+            document.getElementById('sec1Locked').classList.add('hidden');
+            const unlockedDiv = document.getElementById('sec1Unlocked');
+            unlockedDiv.classList.remove('hidden');
+            unlockedDiv.classList.add('animate-fade-in');
+
+            const textToType = "Hey Dishu, we've shared so many silly giggles, endless venting sessions, and comforting silences over time. Lately, things felt heavy and distant, and it breaks me. I value our friendship more than anything. I want to lay my feelings completely bare to you today. Please look through this special space with me... let's heal this.";
+            let charIndex = 0;
+            const typewriterEl = document.getElementById('typewriterText');
+
+            function typeChar() {
+                if (charIndex < textToType.length) {
+                    typewriterEl.textContent += textToType.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeChar, 40);
+                } else {
+                    typewriterEl.classList.remove('typewriter-cursor');
+                }
+            }
+            typeChar();
+        }
+
+        /* SECTION 2: Secret Memory Card Blur-to-reveal logic */
+        function revealSecretMemory() {
+            const card = document.getElementById('sec2Card');
+            const overlay = document.getElementById('sec2Overlay');
+
+            card.classList.remove('blur-xl', 'scale-[0.98]');
+            card.classList.add('blur-none', 'scale-100', 'select-text', 'pointer-events-auto');
+            
+            overlay.classList.add('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                overlay.remove();
+            }, 500);
+        }
+
+        /* SECTION 3: Envelope realistic opening logic */
+        let envelopeOpened = false;
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            envelopeOpened = true;
+
+            const flap = document.getElementById('envelopeFlap');
+            const letter = document.getElementById('hiddenLetter');
+            const heart = document.getElementById('envelopeHeart');
+
+            // 1. Fade/Scale Out the Heart Seal
+            heart.classList.add('scale-0', 'opacity-0');
+
+            // 2. Flip open envelope flap
+            flap.classList.add('open');
+
+            // 3. Slide letter paper up after flap finishes animation
+            setTimeout(() => {
+                letter.classList.remove('opacity-0');
+                letter.classList.add('opacity-100', '-translate-y-28', 'z-40');
+                
+                // 4. Print inside text line-by-line
+                const lines = document.querySelectorAll('#letterLines p');
+                lines.forEach((line, index) => {
+                    setTimeout(() => {
+                        line.classList.remove('opacity-0');
+                        line.classList.add('opacity-100');
+                    }, index * 1200);
+                });
+            }, 600);
+        }
+
+        /* SECTION 4: 4 Unlocked Truth Cards */
+        const truthCardContents = {
+            1: {
+                title: "What I Felt",
+                desc: "A lingering hollow ache ever since we drifted. Every quiet day without sharing gossip felt incredibly lonely."
+            },
+            2: {
+                title: "What I Realized",
+                desc: "That absolutely no ego, petty misunderstanding, or brief argument is ever worth losing my favorite human's radiant smile."
+            },
+            3: {
+                title: "Why I Said Sorry",
+                desc: "Because keeping you in my life matters infinitely more than being 'right'. Your pure heart deserves nothing but respect."
+            },
+            4: {
+                title: "Why You Matter",
+                desc: "Because you see right through my silent words, tolerate my stupid quirks, and make my world incredibly safe. You are family."
+            }
+        };
+
+        function unlockTruthCard(id, el) {
+            const lockIcon = document.getElementById(`lockIcon${id}`);
+            const title = document.getElementById(`truthTitle${id}`);
+            const text = document.getElementById(`truthText${id}`);
+
+            if (lockIcon.textContent.trim() === '🔒') {
+                // Unlock
+                lockIcon.textContent = '🔑';
+                lockIcon.classList.add('bg-pink-500/20', 'border-pink-500', 'rotate-12');
+                title.textContent = truthCardContents[id].title;
+                title.classList.add('text-pink-300');
+                text.textContent = truthCardContents[id].desc;
+                text.classList.remove('italic', 'text-slate-500');
+                text.classList.add('text-slate-300', 'animate-fade-in');
+            }
+        }
+
+        /* SECTION 5: Animated Friendship level meter */
+        let friendshipMeterClicked = false;
+        function animateFriendshipMeter() {
+            if (friendshipMeterClicked) return;
+            friendshipMeterClicked = true;
+
+            const progressCircle = document.getElementById('meterProgressCircle');
+            const percentText = document.getElementById('meterText');
+            const msg = document.getElementById('meterMessage');
+            const btn = document.getElementById('meterBtn');
+
+            btn.classList.add('opacity-50', 'pointer-events-none');
+            msg.textContent = "Calculating spiritual coordinates...";
+
+            let percent = 0;
+            const duration = 3000; // 3 seconds total
+            const intervalTime = 30;
+            const totalSteps = duration / intervalTime;
+            const increment = 100 / totalSteps;
+
+            const countInterval = setInterval(() => {
+                percent += increment;
+                if (percent >= 100) {
+                    percent = 100;
+                    clearInterval(countInterval);
+                    // Circle complete stroke-dashoffset formulas:
+                    progressCircle.style.strokeDashoffset = '0';
+                    msg.textContent = "Because some bonds never break.";
+                    msg.classList.add('text-pink-400', 'font-bold');
+                } else {
+                    // Update stroke offset incrementally
+                    const offset = 402 - (402 * (percent / 100));
+                    progressCircle.style.strokeDashoffset = offset;
+                }
+                percentText.textContent = `${Math.floor(percent)}%`;
+            }, intervalTime);
+        }
+
+        /* SECTION 6: Hidden Reasons (15+ items) */
+        const fifteenReasons = [
+            "You tolerate my terrible jokes without walking away.",
+            "Your beautiful laugh is contagious and brightens my dark days.",
+            "You protect me like an older sibling when I'm being reckless.",
+            "We share our own funny, silent language of glances.",
+            "Your advice is always raw, honest, and filled with love.",
+            "You never judge my worst phases, only support me.",
+            "You remember trivial details I randomly mention.",
+            "You are extremely strong-willed, inspiring me to grow.",
+            "Your pure soul extends warmth to everyone around you.",
+            "You are the perfect midnight call partner for overthinking.",
+            "No matter how long we don't speak, nothing changes between us.",
+            "You forgive deeply and look for the absolute best in others.",
+            "Your comfort space feels safer than anywhere else.",
+            "You keep all my secrets safer than an actual military bunker.",
+            "You are quite literally my chosen sister, my Behna.",
+            "There's only one Dishu in this universe, and I am the lucky one to know her."
+        ];
+
+        const reasonsGrid = document.getElementById('reasonsGrid');
+        for (let i = 0; i < 16; i++) {
+            const flower = document.createElement('div');
+            // Give each petal an elegant custom styling
+            flower.className = "aspect-square rounded-full glass-card hover:bg-pink-500/20 border border-white/10 hover:border-pink-500/40 flex items-center justify-center cursor-pointer transition-all duration-300 font-handwritten text-lg font-bold hover:scale-110 active:scale-90 text-pink-300 shadow-md shadow-black/20";
+            flower.textContent = `🌸`;
+            flower.setAttribute('onclick', `revealReason(${i}, this)`);
+            reasonsGrid.appendChild(flower);
+        }
+
+        function revealReason(index, el) {
+            const defaultText = document.getElementById('reasonDefaultText');
+            const displayBox = document.getElementById('reasonContent');
+
+            defaultText.classList.add('hidden');
+            displayBox.classList.remove('hidden');
+            displayBox.textContent = `Reason #${index+1}: "${fifteenReasons[index]}"`;
+            
+            // Mark flower as tapped
+            el.textContent = '💖';
+            el.classList.add('bg-pink-500/30', 'border-pink-500');
+        }
+
+        /* SECTION 7: Memory Vault Door Opening Mechanics */
+        let vaultOpen = false;
+        const vaultInnerRecords = {
+            chats: "Our long chats: The midnight texts, venting about random things, exchanging hilarious gossips, and discussing crazy dreams. Each screenshot of our text fights and makeups proves how vital we are to each other.",
+            jokes: "Our inside jokes: All those times we burst out laughing over a single code word that made absolutely zero sense to anyone else in the room. Unfiltered joy that we need back ASAP!",
+            dreams: "Our checklists: Traveling to gorgeous places, setting up aesthetic cafes, living our best independent lives, and being there at each other's weddings to perform a crazy dance routine.",
+            pillows: "Support cushion: I want you to know you are my ultimate safe zone. Even when we don't talk, your presence is a comforting shade. Rahul is always here to listen to you, no matter the time."
+        };
+
+        function openVaultDoor() {
+            if (vaultOpen) return;
+            vaultOpen = true;
+
+            const dial = document.getElementById('vaultDialWheel');
+            const door = document.getElementById('vaultFrontDoor');
+            const cabinet = document.getElementById('vaultInnerCabinet');
+
+            // 1. Rotate Dial realistic animation
+            dial.style.transform = 'rotate(360deg) scale(0.9)';
+
+            // 2. Slide Open door
+            setTimeout(() => {
+                door.classList.add('translate-x-full', 'opacity-0');
+                cabinet.classList.remove('opacity-0');
+                cabinet.classList.add('opacity-100');
+                setTimeout(() => {
+                    door.remove();
+                }, 1000);
+            }, 1000);
+        }
+
+        function openVaultItem(key) {
+            const box = document.getElementById('vaultDetailsBox');
+            const title = document.getElementById('vaultDetailsTitle');
+            const content = document.getElementById('vaultDetailsContent');
+
+            box.classList.remove('hidden');
+            title.textContent = `Record: Unlocked ${key.toUpperCase()}`;
+            content.textContent = vaultInnerRecords[key];
+        }
+
+        function closeVaultDetails() {
+            document.getElementById('vaultDetailsBox').classList.add('hidden');
+        }
+
+        /* SECTION 8 & 9: Timeline flow & Final Immersive Surprise Sequence */
+        const finalConfettiCanvas = document.getElementById('finalConfettiCanvas');
+        const fctx = finalConfettiCanvas.getContext('2d');
+        let finalHearts = [];
+        let finalConfettiLoop;
+
+        function startFinalSequence() {
+            // Hide main screen scroll content
+            document.getElementById('mainImmersive').classList.add('opacity-0');
+            
+            const finalScreen = document.getElementById('finalImmersiveScreen');
+            finalScreen.classList.remove('hidden');
+            
+            setTimeout(() => {
+                finalScreen.classList.add('opacity-100');
+                
+                // Start delayed timeline reveals
+                playTimelineSequence();
+            }, 100);
+        }
+
+        function playTimelineSequence() {
+            const b1 = document.getElementById('seqBlock1');
+            const b2 = document.getElementById('seqBlock2');
+            const b3 = document.getElementById('seqBlock3');
+            const finalBlock = document.getElementById('seqBlockFinal');
+
+            // Step 1
+            setTimeout(() => {
+                b1.classList.remove('translate-y-4', 'opacity-0');
+            }, 1000);
+
+            // Step 2
+            setTimeout(() => {
+                b2.classList.remove('translate-y-4', 'opacity-0');
+            }, 3000);
+
+            // Step 3
+            setTimeout(() => {
+                b3.classList.remove('translate-y-4', 'opacity-0');
+            }, 5000);
+
+            // Step 4: Hide initial timeline statements and reveal the ultimate peak of Rahul's apology
+            setTimeout(() => {
+                b1.classList.add('opacity-0');
+                b2.classList.add('opacity-0');
+                b3.classList.add('opacity-0');
+
+                setTimeout(() => {
+                    b1.remove();
+                    b2.remove();
+                    b3.remove();
+
+                    finalBlock.classList.remove('hidden');
+                    setTimeout(() => {
+                        finalBlock.classList.remove('scale-90', 'opacity-0');
+                        finalBlock.classList.add('scale-100', 'opacity-100');
+                        
+                        // Fire confetti and floating heart cascades!
+                        initFinalExplosion();
+                    }, 100);
+
+                }, 1000);
+
+            }, 8000);
+        }
+
+        /* Final Heart & Star Confetti Explosion Logic */
+        class ConfettiParticle {
+            constructor() {
+                this.x = Math.random() * window.innerWidth;
+                this.y = -20;
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 3 + 1.5;
+                this.speedX = Math.random() * 2 - 1;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+                this.color = `hsl(${Math.random() * 40 + 330}, 100%, 70%)`; // Beautiful bright pinks/pinks-lavender
+                this.isHeart = Math.random() > 0.4;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                if (this.y > window.innerHeight) {
+                    this.y = -20;
+                    this.x = Math.random() * window.innerWidth;
+                }
+            }
+            draw() {
+                fctx.save();
+                fctx.translate(this.x, this.y);
+                fctx.rotate((this.rotation * Math.PI) / 180);
+                fctx.fillStyle = this.color;
+                if (this.isHeart) {
+                    drawHeart(fctx, 0, 0, this.size);
+                } else {
+                    fctx.beginPath();
+                    fctx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    fctx.fill();
+                }
+                fctx.restore();
+            }
+        }
+
+        function initFinalExplosion() {
+            finalConfettiCanvas.width = window.innerWidth;
+            finalConfettiCanvas.height = window.innerHeight;
+            finalHearts = [];
+            for (let i = 0; i < 150; i++) {
+                finalHearts.push(new ConfettiParticle());
+            }
+            
+            function loop() {
+                fctx.clearRect(0, 0, finalConfettiCanvas.width, finalConfettiCanvas.height);
+                for (let h of finalHearts) {
+                    h.update();
+                    h.draw();
+                }
+                finalConfettiLoop = requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        function restartExperience() {
+            cancelAnimationFrame(finalConfettiLoop);
+            
+            // Re-hide final page sequence elements
+            const finalScreen = document.getElementById('finalImmersiveScreen');
+            finalScreen.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                finalScreen.classList.add('hidden');
+                
+                // Reset standard interactive screens
+                window.location.reload();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
